@@ -6,9 +6,7 @@ mednafen_SOURCES	+=	cdrom/CDAccess.cpp cdrom/CDAccess_Image.cpp cdrom/CDAccess_C
 mednafen_SOURCES	+=	cdrom/CDAFReader.cpp
 mednafen_SOURCES	+=	cdrom/CDAFReader_Vorbis.cpp
 mednafen_SOURCES	+=	cdrom/CDAFReader_MPC.cpp
-if HAVE_LIBCHD
 mednafen_SOURCES	+=	cdrom/CDAccess_CHD.cpp
-endif
 if HAVE_LIBFLAC
 mednafen_SOURCES	+=	cdrom/CDAFReader_FLAC.cpp
 endif
