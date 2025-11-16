@@ -52,3 +52,11 @@ CDAccess* CDAccess_Open(VirtualFS* vfs, const std::string& path, bool image_memc
 }
 
 }
+cess_CHD(vfs, path, image_memcache);
+ else
+  ret = new CDAccess_Image(vfs, path, image_memcache);
+
+ return ret;
+}
+
+}

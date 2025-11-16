@@ -163,6 +163,8 @@ include cheat_formats/Makefile.am.inc
 include quicklz/Makefile.am.inc
 include compress/Makefile.am.inc
 include hash/Makefile.am.inc
+include lzma/Makefile.am.inc
+include libchdr/Makefile.am.inc
 
 if HAVE_EXTERNAL_LZO2
 mednafen_LDADD		+=	@LZO2_LIBS@

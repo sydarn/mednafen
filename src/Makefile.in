@@ -656,7 +656,13 @@ am__mednafen_SOURCES_DIST = debug.cpp error.cpp mempatcher.cpp \
 	compress/DecompressFilter.cpp \
 	compress/ZstdDecompressFilter.cpp compress/ZLInflateFilter.cpp \
 	hash/md5.cpp hash/sha1.cpp hash/sha256.cpp hash/crc.cpp \
-	minilzo/minilzo.c
+	minilzo/minilzo.c libchdr/src/libchdr_bitstream.c \
+	lzma/src/Alloc.c lzma/src/Bra86.c lzma/src/BraIA64.c \
+	lzma/src/CpuArch.c lzma/src/Delta.c lzma/src/LzFind.c \
+	lzma/src/Lzma86Dec.c lzma/src/LzmaEnc.c lzma/src/LzmaDec.c \
+	lzma/src/Threads.c lzma/src/LzFindMt.c \
+	libchdr/src/libchdr_cdrom.c	libchdr/src/libchdr_huffman.c \
+	libchdr/src/libchdr_flac.c libchdr/src/libchdr_chd.c
 @HAVE_SDL_TRUE@@WIN32_TRUE@am__objects_1 = win32-common.$(OBJEXT) \
 @HAVE_SDL_TRUE@@WIN32_TRUE@	drivers/win-resource.$(OBJEXT)
 @WANT_APPLE2_EMU_TRUE@am__objects_2 = apple2/apple2.$(OBJEXT) \
@@ -1023,6 +1029,16 @@ am_mednafen_OBJECTS = debug.$(OBJEXT) error.$(OBJEXT) \
 	compress/ZstdDecompressFilter.$(OBJEXT) \
 	compress/ZLInflateFilter.$(OBJEXT) hash/md5.$(OBJEXT) \
 	hash/sha1.$(OBJEXT) hash/sha256.$(OBJEXT) hash/crc.$(OBJEXT) \
+	lzma/src/Alloc.$(OBJEXT) lzma/src/Bra86.$(OBJEXT) \
+	lzma/src/BraIA64.$(OBJEXT) lzma/src/CpuArch.$(OBJEXT) \
+	lzma/src/Delta.$(OBJEXT) lzma/src/LzFind.$(OBJEXT) \
+	lzma/src/Lzma86Dec.$(OBJEXT) lzma/src/LzmaEnc.$(OBJEXT) \
+	lzma/src/LzmaDec.$(OBJEXT) \
+	libchdr/src/libchdr_bitstream.$(OBJEXT) \
+	libchdr/src/libchdr_cdrom.$(OBJEXT) \
+	libchdr/src/libchdr_huffman.$(OBJEXT) \
+	libchdr/src/libchdr_flac.$(OBJEXT) \
+	libchdr/src/libchdr_chd.$(OBJEXT) \
 	$(am__objects_45)
 mednafen_OBJECTS = $(am_mednafen_OBJECTS)
 am__DEPENDENCIES_1 =
@@ -1111,10 +1127,20 @@ am__depfiles_remade = ./$(DEPDIR)/ExtMemStream.Po \
 	hw_sound/ym2413/$(DEPDIR)/emu2413.Po \
 	hw_sound/ym2612/$(DEPDIR)/Ym2612_Emu.Po \
 	hw_video/huc6270/$(DEPDIR)/vdc.Po lynx/$(DEPDIR)/c65c02.Po \
+	libchdr/src/$(DEPDIR)/libchdr_bitstream.Po \
+	libchdr/src/$(DEPDIR)/libchdr_cdrom.Po \
+	libchdr/src/$(DEPDIR)/libchdr_chd.Po \
+	libchdr/src/$(DEPDIR)/libchdr_flac.Po \
+	libchdr/src/$(DEPDIR)/libchdr_huffman.Po \
 	lynx/$(DEPDIR)/cart.Po lynx/$(DEPDIR)/memmap.Po \
 	lynx/$(DEPDIR)/mikie.Po lynx/$(DEPDIR)/ram.Po \
 	lynx/$(DEPDIR)/rom.Po lynx/$(DEPDIR)/susie.Po \
 	lynx/$(DEPDIR)/system.Po md/$(DEPDIR)/debug.Po \
+	lzma/src/$(DEPDIR)/Bra86.Po lzma/src/$(DEPDIR)/BraIA64.Po \
+	lzma/src/$(DEPDIR)/CpuArch.Po lzma/src/$(DEPDIR)/Delta.Po \
+	lzma/src/$(DEPDIR)/LzFind.Po lzma/src/$(DEPDIR)/LzFindMt.Po \
+	lzma/src/$(DEPDIR)/Lzma86Dec.Po lzma/src/$(DEPDIR)/LzmaDec.Po \
+	lzma/src/$(DEPDIR)/LzmaEnc.Po lzma/src/$(DEPDIR)/Threads.Po \
 	md/$(DEPDIR)/genesis.Po md/$(DEPDIR)/genio.Po \
 	md/$(DEPDIR)/header.Po md/$(DEPDIR)/mem68k.Po \
 	md/$(DEPDIR)/membnk.Po md/$(DEPDIR)/memvdp.Po \
@@ -1459,6 +1485,8 @@ am__DIST_COMMON = $(srcdir)/Makefile.in \
 	$(srcdir)/hw_misc/Makefile.am.inc \
 	$(srcdir)/hw_sound/Makefile.am.inc \
 	$(srcdir)/hw_video/Makefile.am.inc \
+	$(srcdir)/libchdr/Makefile.am.inc \
+	$(srcdir)/lzma/Makefile.am.inc \
 	$(srcdir)/lynx/Makefile.am.inc $(srcdir)/md/Makefile.am.inc \
 	$(srcdir)/minilzo/Makefile.am.inc \
 	$(srcdir)/mpcdec/Makefile.am.inc \
@@ -1762,7 +1790,13 @@ mednafen_SOURCES = debug.cpp error.cpp mempatcher.cpp settings.cpp \
 	compress/GZFileStream.cpp compress/DecompressFilter.cpp \
 	compress/ZstdDecompressFilter.cpp compress/ZLInflateFilter.cpp \
 	hash/md5.cpp hash/sha1.cpp hash/sha256.cpp hash/crc.cpp \
-	$(am__append_72)
+	$(am__append_72) libchdr/src/libchdr_bitstream.c \
+	libchdr/src/libchdr_cdrom.c libchdr/src/libchdr_huffman.c \
+	libchdr/src/libchdr_flac.c libchdr/src/libchdr_chd.c \
+	lzma/src/Alloc.c lzma/src/Bra86.c lzma/src/BraIA64.c \
+	lzma/src/CpuArch.c lzma/src/Delta.c lzma/src/LzFind.c \
+	lzma/src/Lzma86Dec.c lzma/src/LzmaEnc.c lzma/src/LzmaDec.c \
+	$(am__append_73)
 @WANT_NGP_EMU_TRUE@libngp_a_CFLAGS = @AM_CFLAGS@ @NO_STRICT_ALIASING_FLAGS@
 @WANT_NGP_EMU_TRUE@libngp_a_CXXFLAGS = @AM_CXXFLAGS@ @NO_STRICT_ALIASING_FLAGS@
 @WANT_NGP_EMU_TRUE@libngp_a_SOURCES = ngp/bios.cpp ngp/biosHLE.cpp ngp/dma.cpp ngp/flash.cpp ngp/gfx.cpp ngp/T6W28_Apu.cpp	\
@@ -1866,7 +1900,7 @@ all: all-recursive
 
 .SUFFIXES:
 .SUFFIXES: .c .cpp .o .obj .rc
-$(srcdir)/Makefile.in:  $(srcdir)/Makefile.am $(srcdir)/cdplay/Makefile.am.inc $(srcdir)/demo/Makefile.am.inc $(srcdir)/apple2/Makefile.am.inc $(srcdir)/gb/Makefile.am.inc $(srcdir)/gba/Makefile.am.inc $(srcdir)/lynx/Makefile.am.inc $(srcdir)/md/Makefile.am.inc $(srcdir)/nes/Makefile.am.inc $(srcdir)/nes/ppu/Makefile.am.inc $(srcdir)/nes/boards/Makefile.am.inc $(srcdir)/nes/input/Makefile.am.inc $(srcdir)/ngp/Makefile.am.inc $(srcdir)/pce/Makefile.am.inc $(srcdir)/pce_fast/Makefile.am.inc $(srcdir)/pcfx/Makefile.am.inc $(srcdir)/psx/Makefile.am.inc $(srcdir)/sasplay/Makefile.am.inc $(srcdir)/sms/Makefile.am.inc $(srcdir)/snes/Makefile.am.inc $(srcdir)/snes_faust/Makefile.am.inc $(srcdir)/vb/Makefile.am.inc $(srcdir)/wswan/Makefile.am.inc $(srcdir)/desa68/Makefile.am.inc $(srcdir)/hw_cpu/Makefile.am.inc $(srcdir)/hw_misc/Makefile.am.inc $(srcdir)/hw_sound/Makefile.am.inc $(srcdir)/hw_video/Makefile.am.inc $(srcdir)/time/Makefile.am.inc $(srcdir)/mthreading/Makefile.am.inc $(srcdir)/cdrom/Makefile.am.inc $(srcdir)/sound/Makefile.am.inc $(srcdir)/net/Makefile.am.inc $(srcdir)/string/Makefile.am.inc $(srcdir)/video/Makefile.am.inc $(srcdir)/resampler/Makefile.am.inc $(srcdir)/cputest/Makefile.am.inc $(srcdir)/cheat_formats/Makefile.am.inc $(srcdir)/quicklz/Makefile.am.inc $(srcdir)/compress/Makefile.am.inc $(srcdir)/hash/Makefile.am.inc $(srcdir)/minilzo/Makefile.am.inc $(srcdir)/zstd/Makefile.am.inc $(srcdir)/tremor/Makefile.am.inc $(srcdir)/mpcdec/Makefile.am.inc $(srcdir)/trio/Makefile.am.inc $(am__configure_deps)
+$(srcdir)/Makefile.in:  $(srcdir)/Makefile.am $(srcdir)/cdplay/Makefile.am.inc $(srcdir)/demo/Makefile.am.inc $(srcdir)/apple2/Makefile.am.inc $(srcdir)/gb/Makefile.am.inc $(srcdir)/gba/Makefile.am.inc $(srcdir)/lynx/Makefile.am.inc $(srcdir)/md/Makefile.am.inc $(srcdir)/nes/Makefile.am.inc $(srcdir)/nes/ppu/Makefile.am.inc $(srcdir)/nes/boards/Makefile.am.inc $(srcdir)/nes/input/Makefile.am.inc $(srcdir)/ngp/Makefile.am.inc $(srcdir)/pce/Makefile.am.inc $(srcdir)/pce_fast/Makefile.am.inc $(srcdir)/pcfx/Makefile.am.inc $(srcdir)/psx/Makefile.am.inc $(srcdir)/sasplay/Makefile.am.inc $(srcdir)/sms/Makefile.am.inc $(srcdir)/snes/Makefile.am.inc $(srcdir)/snes_faust/Makefile.am.inc $(srcdir)/vb/Makefile.am.inc $(srcdir)/wswan/Makefile.am.inc $(srcdir)/desa68/Makefile.am.inc $(srcdir)/hw_cpu/Makefile.am.inc $(srcdir)/hw_misc/Makefile.am.inc $(srcdir)/hw_sound/Makefile.am.inc $(srcdir)/hw_video/Makefile.am.inc $(srcdir)/time/Makefile.am.inc $(srcdir)/mthreading/Makefile.am.inc $(srcdir)/cdrom/Makefile.am.inc $(srcdir)/sound/Makefile.am.inc $(srcdir)/net/Makefile.am.inc $(srcdir)/string/Makefile.am.inc $(srcdir)/video/Makefile.am.inc $(srcdir)/resampler/Makefile.am.inc $(srcdir)/cputest/Makefile.am.inc $(srcdir)/cheat_formats/Makefile.am.inc $(srcdir)/quicklz/Makefile.am.inc $(srcdir)/compress/Makefile.am.inc $(srcdir)/hash/Makefile.am.inc $(srcdir)/minilzo/Makefile.am.inc $(srcdir)/zstd/Makefile.am.inc $(srcdir)/tremor/Makefile.am.inc $(srcdir)/mpcdec/Makefile.am.inc $(srcdir)/trio/Makefile.am.inc $(srcdir)/lzma/Makefile.am.inc $(srcdir)/libchdr/Makefile.am.inc $(am__configure_deps)
 	@for dep in $?; do \
 	  case '$(am__configure_deps)' in \
 	    *$$dep*) \
@@ -1886,7 +1920,7 @@ Makefile: $(srcdir)/Makefile.in $(top_builddir)/config.status
 	    echo ' cd $(top_builddir) && $(SHELL) ./config.status $(subdir)/$@ $(am__maybe_remake_depfiles)'; \
 	    cd $(top_builddir) && $(SHELL) ./config.status $(subdir)/$@ $(am__maybe_remake_depfiles);; \
 	esac;
-$(srcdir)/cdplay/Makefile.am.inc $(srcdir)/demo/Makefile.am.inc $(srcdir)/apple2/Makefile.am.inc $(srcdir)/gb/Makefile.am.inc $(srcdir)/gba/Makefile.am.inc $(srcdir)/lynx/Makefile.am.inc $(srcdir)/md/Makefile.am.inc $(srcdir)/nes/Makefile.am.inc $(srcdir)/nes/ppu/Makefile.am.inc $(srcdir)/nes/boards/Makefile.am.inc $(srcdir)/nes/input/Makefile.am.inc $(srcdir)/ngp/Makefile.am.inc $(srcdir)/pce/Makefile.am.inc $(srcdir)/pce_fast/Makefile.am.inc $(srcdir)/pcfx/Makefile.am.inc $(srcdir)/psx/Makefile.am.inc $(srcdir)/sasplay/Makefile.am.inc $(srcdir)/sms/Makefile.am.inc $(srcdir)/snes/Makefile.am.inc $(srcdir)/snes_faust/Makefile.am.inc $(srcdir)/vb/Makefile.am.inc $(srcdir)/wswan/Makefile.am.inc $(srcdir)/desa68/Makefile.am.inc $(srcdir)/hw_cpu/Makefile.am.inc $(srcdir)/hw_misc/Makefile.am.inc $(srcdir)/hw_sound/Makefile.am.inc $(srcdir)/hw_video/Makefile.am.inc $(srcdir)/time/Makefile.am.inc $(srcdir)/mthreading/Makefile.am.inc $(srcdir)/cdrom/Makefile.am.inc $(srcdir)/sound/Makefile.am.inc $(srcdir)/net/Makefile.am.inc $(srcdir)/string/Makefile.am.inc $(srcdir)/video/Makefile.am.inc $(srcdir)/resampler/Makefile.am.inc $(srcdir)/cputest/Makefile.am.inc $(srcdir)/cheat_formats/Makefile.am.inc $(srcdir)/quicklz/Makefile.am.inc $(srcdir)/compress/Makefile.am.inc $(srcdir)/hash/Makefile.am.inc $(srcdir)/minilzo/Makefile.am.inc $(srcdir)/zstd/Makefile.am.inc $(srcdir)/tremor/Makefile.am.inc $(srcdir)/mpcdec/Makefile.am.inc $(srcdir)/trio/Makefile.am.inc $(am__empty):
+$(srcdir)/cdplay/Makefile.am.inc $(srcdir)/demo/Makefile.am.inc $(srcdir)/apple2/Makefile.am.inc $(srcdir)/gb/Makefile.am.inc $(srcdir)/gba/Makefile.am.inc $(srcdir)/lynx/Makefile.am.inc $(srcdir)/md/Makefile.am.inc $(srcdir)/nes/Makefile.am.inc $(srcdir)/nes/ppu/Makefile.am.inc $(srcdir)/nes/boards/Makefile.am.inc $(srcdir)/nes/input/Makefile.am.inc $(srcdir)/ngp/Makefile.am.inc $(srcdir)/pce/Makefile.am.inc $(srcdir)/pce_fast/Makefile.am.inc $(srcdir)/pcfx/Makefile.am.inc $(srcdir)/psx/Makefile.am.inc $(srcdir)/sasplay/Makefile.am.inc $(srcdir)/sms/Makefile.am.inc $(srcdir)/snes/Makefile.am.inc $(srcdir)/snes_faust/Makefile.am.inc $(srcdir)/vb/Makefile.am.inc $(srcdir)/wswan/Makefile.am.inc $(srcdir)/desa68/Makefile.am.inc $(srcdir)/hw_cpu/Makefile.am.inc $(srcdir)/hw_misc/Makefile.am.inc $(srcdir)/hw_sound/Makefile.am.inc $(srcdir)/hw_video/Makefile.am.inc $(srcdir)/time/Makefile.am.inc $(srcdir)/mthreading/Makefile.am.inc $(srcdir)/cdrom/Makefile.am.inc $(srcdir)/sound/Makefile.am.inc $(srcdir)/net/Makefile.am.inc $(srcdir)/string/Makefile.am.inc $(srcdir)/video/Makefile.am.inc $(srcdir)/resampler/Makefile.am.inc $(srcdir)/cputest/Makefile.am.inc $(srcdir)/cheat_formats/Makefile.am.inc $(srcdir)/quicklz/Makefile.am.inc $(srcdir)/compress/Makefile.am.inc $(srcdir)/hash/Makefile.am.inc $(srcdir)/minilzo/Makefile.am.inc $(srcdir)/zstd/Makefile.am.inc $(srcdir)/tremor/Makefile.am.inc $(srcdir)/mpcdec/Makefile.am.inc $(srcdir)/trio/Makefile.am.inc $(srcdir)/libchdr/Makefile.am.inc $(srcdir)/lzma/Makefile.am.inc $(am__empty):
 
 $(top_builddir)/config.status: $(top_srcdir)/configure $(CONFIG_STATUS_DEPENDENCIES)
 	cd $(top_builddir) && $(MAKE) $(AM_MAKEFLAGS) am--refresh
@@ -3433,6 +3467,51 @@ hash/sha256.$(OBJEXT): hash/$(am__dirstamp) \
 	hash/$(DEPDIR)/$(am__dirstamp)
 hash/crc.$(OBJEXT): hash/$(am__dirstamp) \
 	hash/$(DEPDIR)/$(am__dirstamp)
+lzma/src/$(am__dirstamp):
+	@$(MKDIR_P) lzma/src
+	@: > lzma/src/$(am__dirstamp)
+lzma/src/$(DEPDIR)/$(am__dirstamp):
+	@$(MKDIR_P) lzma/src/$(DEPDIR)
+	@: > lzma/src/$(DEPDIR)/$(am__dirstamp)
+lzma/src/Alloc.$(OBJEXT): lzma/src/$(am__dirstamp) \
+	lzma/src/$(DEPDIR)/$(am__dirstamp)
+lzma/src/Bra86.$(OBJEXT): lzma/src/$(am__dirstamp) \
+	lzma/src/$(DEPDIR)/$(am__dirstamp)
+lzma/src/BraIA64.$(OBJEXT): lzma/src/$(am__dirstamp) \
+	lzma/src/$(DEPDIR)/$(am__dirstamp)
+lzma/src/CpuArch.$(OBJEXT): lzma/src/$(am__dirstamp) \
+	lzma/src/$(DEPDIR)/$(am__dirstamp)
+lzma/src/Delta.$(OBJEXT): lzma/src/$(am__dirstamp) \
+	lzma/src/$(DEPDIR)/$(am__dirstamp)
+lzma/src/LzFind.$(OBJEXT): lzma/src/$(am__dirstamp) \
+	lzma/src/$(DEPDIR)/$(am__dirstamp)
+lzma/src/Lzma86Dec.$(OBJEXT): lzma/src/$(am__dirstamp) \
+	lzma/src/$(DEPDIR)/$(am__dirstamp)
+lzma/src/LzmaEnc.$(OBJEXT): lzma/src/$(am__dirstamp) \
+	lzma/src/$(DEPDIR)/$(am__dirstamp)
+lzma/src/LzmaDec.$(OBJEXT): lzma/src/$(am__dirstamp) \
+	lzma/src/$(DEPDIR)/$(am__dirstamp)
+lzma/src/Threads.$(OBJEXT): lzma/src/$(am__dirstamp) \
+	lzma/src/$(DEPDIR)/$(am__dirstamp)
+lzma/src/LzFindMt.$(OBJEXT): lzma/src/$(am__dirstamp) \
+	lzma/src/$(DEPDIR)/$(am__dirstamp)
+
+libchdr/src/$(am__dirstamp):
+	@$(MKDIR_P) libchdr/src
+	@: > libchdr/src/$(am__dirstamp)
+libchdr/src/$(DEPDIR)/$(am__dirstamp):
+	@$(MKDIR_P) libchdr/src/$(DEPDIR)
+	@: > libchdr/src/$(DEPDIR)/$(am__dirstamp)
+libchdr/src/libchdr_bitstream.$(OBJEXT): libchdr/src/$(am__dirstamp) \
+	libchdr/src/$(DEPDIR)/$(am__dirstamp)
+libchdr/src/libchdr_cdrom.$(OBJEXT): libchdr/src/$(am__dirstamp) \
+	libchdr/src/$(DEPDIR)/$(am__dirstamp)
+libchdr/src/libchdr_huffman.$(OBJEXT): libchdr/src/$(am__dirstamp) \
+	libchdr/src/$(DEPDIR)/$(am__dirstamp)
+libchdr/src/libchdr_flac.$(OBJEXT): libchdr/src/$(am__dirstamp) \
+	libchdr/src/$(DEPDIR)/$(am__dirstamp)
+libchdr/src/libchdr_chd.$(OBJEXT): libchdr/src/$(am__dirstamp) \
+	libchdr/src/$(DEPDIR)/$(am__dirstamp)
 minilzo/$(am__dirstamp):
 	@$(MKDIR_P) minilzo
 	@: > minilzo/$(am__dirstamp)
@@ -3470,6 +3549,8 @@ mostlyclean-compile:
 	-rm -f hw_sound/ym2413/*.$(OBJEXT)
 	-rm -f hw_sound/ym2612/*.$(OBJEXT)
 	-rm -f hw_video/huc6270/*.$(OBJEXT)
+	-rm -f libchdr/src/*.$(OBJEXT)
+	-rm -f lzma/src/*.$(OBJEXT)
 	-rm -f lynx/*.$(OBJEXT)
 	-rm -f md/*.$(OBJEXT)
 	-rm -f md/cart/*.$(OBJEXT)
@@ -3655,6 +3736,11 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@hw_sound/ym2413/$(DEPDIR)/emu2413.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@hw_sound/ym2612/$(DEPDIR)/Ym2612_Emu.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@hw_video/huc6270/$(DEPDIR)/vdc.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@libchdr/src/$(DEPDIR)/libchdr_bitstream.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@libchdr/src/$(DEPDIR)/libchdr_cdrom.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@libchdr/src/$(DEPDIR)/libchdr_chd.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@libchdr/src/$(DEPDIR)/libchdr_flac.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@libchdr/src/$(DEPDIR)/libchdr_huffman.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@lynx/$(DEPDIR)/c65c02.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@lynx/$(DEPDIR)/cart.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@lynx/$(DEPDIR)/memmap.Po@am__quote@ # am--include-marker
@@ -3663,6 +3749,17 @@ distclean-compile:
 @AMDEP_TRUE@@am__include@ @am__quote@lynx/$(DEPDIR)/rom.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@lynx/$(DEPDIR)/susie.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@lynx/$(DEPDIR)/system.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@lzma/src/$(DEPDIR)/Alloc.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@lzma/src/$(DEPDIR)/Bra86.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@lzma/src/$(DEPDIR)/BraIA64.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@lzma/src/$(DEPDIR)/CpuArch.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@lzma/src/$(DEPDIR)/Delta.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@lzma/src/$(DEPDIR)/LzFind.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@lzma/src/$(DEPDIR)/LzFindMt.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@lzma/src/$(DEPDIR)/Lzma86Dec.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@lzma/src/$(DEPDIR)/LzmaDec.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@lzma/src/$(DEPDIR)/LzmaEnc.Po@am__quote@ # am--include-marker
+@AMDEP_TRUE@@am__include@ @am__quote@lzma/src/$(DEPDIR)/Threads.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@md/$(DEPDIR)/debug.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@md/$(DEPDIR)/genesis.Po@am__quote@ # am--include-marker
 @AMDEP_TRUE@@am__include@ @am__quote@md/$(DEPDIR)/genio.Po@am__quote@ # am--include-marker
@@ -5518,8 +5615,12 @@ distclean-generic:
 	-rm -f hw_sound/ym2612/$(am__dirstamp)
 	-rm -f hw_video/huc6270/$(DEPDIR)/$(am__dirstamp)
 	-rm -f hw_video/huc6270/$(am__dirstamp)
+	-rm -f libchdr/src/$(DEPDIR)/$(am__dirstamp)
+	-rm -f libchdr/src/$(am__dirstamp)
 	-rm -f lynx/$(DEPDIR)/$(am__dirstamp)
 	-rm -f lynx/$(am__dirstamp)
+	-rm -f lzma/src/$(DEPDIR)/$(am__dirstamp)
+	-rm -f lzma/src/$(am__dirstamp)
 	-rm -f md/$(DEPDIR)/$(am__dirstamp)
 	-rm -f md/$(am__dirstamp)
 	-rm -f md/cart/$(DEPDIR)/$(am__dirstamp)
@@ -5776,6 +5877,11 @@ distclean: distclean-recursive
 	-rm -f hw_sound/ym2413/$(DEPDIR)/emu2413.Po
 	-rm -f hw_sound/ym2612/$(DEPDIR)/Ym2612_Emu.Po
 	-rm -f hw_video/huc6270/$(DEPDIR)/vdc.Po
+	-rm -f libchdr/src/$(DEPDIR)/libchdr_bitstream.Po
+	-rm -f libchdr/src/$(DEPDIR)/libchdr_cdrom.Po
+	-rm -f libchdr/src/$(DEPDIR)/libchdr_chd.Po
+	-rm -f libchdr/src/$(DEPDIR)/libchdr_flac.Po
+	-rm -f libchdr/src/$(DEPDIR)/libchdr_huffman.Po
 	-rm -f lynx/$(DEPDIR)/c65c02.Po
 	-rm -f lynx/$(DEPDIR)/cart.Po
 	-rm -f lynx/$(DEPDIR)/memmap.Po
@@ -5784,6 +5890,17 @@ distclean: distclean-recursive
 	-rm -f lynx/$(DEPDIR)/rom.Po
 	-rm -f lynx/$(DEPDIR)/susie.Po
 	-rm -f lynx/$(DEPDIR)/system.Po
+	-rm -f lzma/src/$(DEPDIR)/Alloc.Po
+	-rm -f lzma/src/$(DEPDIR)/Bra86.Po
+	-rm -f lzma/src/$(DEPDIR)/BraIA64.Po
+	-rm -f lzma/src/$(DEPDIR)/CpuArch.Po
+	-rm -f lzma/src/$(DEPDIR)/Delta.Po
+	-rm -f lzma/src/$(DEPDIR)/LzFind.Po
+	-rm -f lzma/src/$(DEPDIR)/LzFindMt.Po
+	-rm -f lzma/src/$(DEPDIR)/Lzma86Dec.Po
+	-rm -f lzma/src/$(DEPDIR)/LzmaDec.Po
+	-rm -f lzma/src/$(DEPDIR)/LzmaEnc.Po
+	-rm -f lzma/src/$(DEPDIR)/Threads.Po
 	-rm -f md/$(DEPDIR)/debug.Po
 	-rm -f md/$(DEPDIR)/genesis.Po
 	-rm -f md/$(DEPDIR)/genio.Po
@@ -6334,6 +6451,11 @@ maintainer-clean: maintainer-clean-recursive
 	-rm -f hw_sound/ym2413/$(DEPDIR)/emu2413.Po
 	-rm -f hw_sound/ym2612/$(DEPDIR)/Ym2612_Emu.Po
 	-rm -f hw_video/huc6270/$(DEPDIR)/vdc.Po
+	-rm -f libchdr/src/$(DEPDIR)/libchdr_bitstream.Po
+	-rm -f libchdr/src/$(DEPDIR)/libchdr_cdrom.Po
+	-rm -f libchdr/src/$(DEPDIR)/libchdr_chd.Po
+	-rm -f libchdr/src/$(DEPDIR)/libchdr_flac.Po
+	-rm -f libchdr/src/$(DEPDIR)/libchdr_huffman.Po
 	-rm -f lynx/$(DEPDIR)/c65c02.Po
 	-rm -f lynx/$(DEPDIR)/cart.Po
 	-rm -f lynx/$(DEPDIR)/memmap.Po
@@ -6342,6 +6464,17 @@ maintainer-clean: maintainer-clean-recursive
 	-rm -f lynx/$(DEPDIR)/rom.Po
 	-rm -f lynx/$(DEPDIR)/susie.Po
 	-rm -f lynx/$(DEPDIR)/system.Po
+	-rm -f lzma/src/$(DEPDIR)/Alloc.Po
+	-rm -f lzma/src/$(DEPDIR)/Bra86.Po
+	-rm -f lzma/src/$(DEPDIR)/BraIA64.Po
+	-rm -f lzma/src/$(DEPDIR)/CpuArch.Po
+	-rm -f lzma/src/$(DEPDIR)/Delta.Po
+	-rm -f lzma/src/$(DEPDIR)/LzFind.Po
+	-rm -f lzma/src/$(DEPDIR)/LzFindMt.Po
+	-rm -f lzma/src/$(DEPDIR)/Lzma86Dec.Po
+	-rm -f lzma/src/$(DEPDIR)/LzmaDec.Po
+	-rm -f lzma/src/$(DEPDIR)/LzmaEnc.Po
+	-rm -f lzma/src/$(DEPDIR)/Threads.Po
 	-rm -f md/$(DEPDIR)/debug.Po
 	-rm -f md/$(DEPDIR)/genesis.Po
 	-rm -f md/$(DEPDIR)/genio.Po
