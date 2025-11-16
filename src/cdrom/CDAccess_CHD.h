@@ -1,79 +1,110 @@
 /******************************************************************************/
 /* Mednafen - Multi-system Emulator                                           */
 /******************************************************************************/
-/* CDAccess_CHD.h:                                                            */
-/*   CHD-backed CD access using libchdr                                        */
-/*                                                                            */
-/*   Copyright (C) 2025 Provenance Team                                       */
-/*   Based on Mednafen's CDAccess interface                                   */
-/******************************************************************************/
+/* CDAccess_CHD.h:
+**  Copyright (C) 2017 Romain Tisserand
+**
+** This program is free software; you can redistribute it and/or
+** modify it under the terms of the GNU General Public License
+** as published by the Free Software Foundation; either version 2
+** of the License, or (at your option) any later version.
+**
+** This program is distributed in the hope that it will be useful,
+** but WITHOUT ANY WARRANTY; without even the implied warranty of
+** MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+** GNU General Public License for more details.
+**
+** You should have received a copy of the GNU General Public License
+** along with this program; if not, write to the Free Software Foundation, Inc.,
+** 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.
+*/
 
-#ifndef __MDFN_CDROM_CDACCESS_CHD_H
-#define __MDFN_CDROM_CDACCESS_CHD_H
-
-#include <mednafen/mednafen.h>
+#include <mednafen/libchdr/include/libchdr/chd.h>
 #include "CDAccess.h"
-#include "CDUtility.h"
 
-// libchdr
-#include <libchdr/chd.h>
-#include <libchdr/cdrom.h>
-
-#include <vector>
-#include <string>
 
 namespace Mednafen
 {
-
-class CDAccess_CHD final : public CDAccess
+struct CHDFILE_TRACK_INFO
 {
-public:
-  CDAccess_CHD(VirtualFS* vfs, const std::string& path, bool image_memcache);
-  ~CDAccess_CHD() override;
+   int32 LBA;
 
-  void Read_Raw_Sector(uint8* buf, int32 lba) override;
-  bool Fast_Read_Raw_PW_TSRE(uint8* pwbuf, int32 lba) const noexcept override;
-  void Read_TOC(CDUtility::TOC* out_toc) override;
+   uint32 DIFormat;
+   uint8 subq_control;
 
-private:
-  // Helpers
-  void parse_toc_from_metadata();
-  void ensure_hunk_loaded(uint32 hunk_index) const;
+   int32 pregap;
+   int32 pregap_dv;
 
-  // Map TYPE/SUBTYPE strings from CHD metadata
-  static void map_type_strings(const char* type_str, const char* subtype_str, uint8& control_out);
+   int32 postgap;
 
-  // State
-  chd_file* chd = nullptr;
-  mutable std::vector<uint8> hunk_buf;  // mutable for caching in const methods if needed
-  mutable int64 cached_hunk_index = -1;
+   int32 index[100];
 
-  uint32 bytes_per_hunk = 0;
-  uint32 bytes_per_frame = 0;  // 2352 or 2448 typically
-  uint32 frames_per_hunk = 0;  // derived from header: hunkbytes / unitbytes
-  bool   subcode_included = false; // true if bytes_per_frame >= 2448
+   int32 sectors; // Not including pregap sectors!
+   bool FirstFileInstance;
+   bool RawAudioMSBFirst;
+   long FileOffset;
+   unsigned int SubchannelMode;
 
-  int32 total_frames = 0;   // total sectors/frames
-
-  CDUtility::TOC toc;       // parsed TOC
-
-  // Per-track mapping derived from CHD metadata (frame-based, not bytes)
-  struct TrackMap
-  {
-    int32 lba = 0;          // logical start LBA of the track
-    int32 sectors = 0;      // number of logical sectors in the track (excludes pregap_dv)
-    int32 file_offset = 0;  // CHD frame index where this track's index 00/01 data begins
-    uint8 control = 0;      // SUBQ control flags
-    bool  audio_msb_first = false; // true for AUDIO tracks (16-bit big-endian samples)
-    uint8 di_format = 0;    // simplified: 0 = AUDIO, 1 = DATA
-    int32 pregap = 0;       // fixed pregap contributing to LBA (e.g., 150 for track 1)
-    int32 pregap_dv = 0;    // variable pregap present only in file layout
-    int32 postgap = 0;      // postgap sectors present only in file layout
-  };
-
-  TrackMap track_map[101]; // 1..99, 100 leadout copy
+   uint32 LastSamplePos;
+   
+   uint32_t fileOffset;
 };
 
-}
+class CDAccess_CHD : public CDAccess
+{
+ public:
 
-#endif
+ CDAccess_CHD(VirtualFS* vfs, const std::string& path, bool image_memcache);
+ virtual ~CDAccess_CHD();
+
+ virtual void Read_Raw_Sector(uint8 *buf, int32 lba);
+
+ virtual bool Fast_Read_Raw_PW_TSRE(uint8* pwbuf, int32 lba) const noexcept;
+
+ virtual void Read_TOC(CDUtility::TOC *toc);
+
+ private:
+
+ void Load(VirtualFS* vfs, const std::string& path, bool image_memcache);
+ void Cleanup(void);
+
+  // MakeSubPQ will OR the simulated P and Q subchannel data into SubPWBuf.
+  int32 MakeSubPQ(int32 lba, uint8 *SubPWBuf) const;
+
+  bool Read_CHD_Hunk_RAW(uint8 *buf, int32 lba, CHDFILE_TRACK_INFO* track);
+  bool Read_CHD_Hunk_M1(uint8 *buf, int32 lba, CHDFILE_TRACK_INFO* track);
+  bool Read_CHD_Hunk_M2(uint8 *buf, int32 lba, CHDFILE_TRACK_INFO* track);
+  void LoadSBI(VirtualFS* vfs, const std::string& sbi_path);
+  int isPCECD(int32 lba);
+  
+  int32 NumTracks;
+  int32 FirstTrack;
+  int32 LastTrack;
+  int32 total_sectors;
+  uint8 disc_type;
+  CDUtility::TOC tocd;
+  
+  std::map<uint32, std::array<uint8, 12>> SubQReplaceMap;
+  std::string base_dir;
+  
+  CHDFILE_TRACK_INFO Tracks[100]; // Track #0(HMM?) through 99
+     
+  //struct disc;
+  //struct session sessions[DISC_MAX_SESSIONS];
+  int num_sessions;
+  //struct track tracks[DISC_MAX_TRACKS];
+  int num_tracks;
+
+  chd_file *chd;
+  /* hunk data cache */
+  uint8 *hunkmem;
+  /* last hunknum read */
+  int oldhunk;
+  
+  /*
+  int findPCECD;  
+  int lbaPCECD_offset; //offset magicCD  
+  */
+    
+};
+}
