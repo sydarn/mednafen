@@ -655,6 +655,8 @@ static const std::vector<FileExtensionSpecStruct> KnownCDExtensions =
 {
  // M3U must be highest.
  { ".m3u", -40, "M3U" },
+ //psakhis
+ { ".chd", -45, "CHD" },
  { ".ccd", -50, "CloneCD" },
  { ".cue", -60, "CUE" },
  { ".toc", -70, "cdrdao TOC" },
